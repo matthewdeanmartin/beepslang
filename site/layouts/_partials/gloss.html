@@ -1,0 +1,24 @@
+{{- /* One example: play button, aligned gloss columns, digits and the free translation. */ -}}
+{{ $example := . }}
+<figure class="gloss-example">
+  <div class="gloss-example__head">
+    {{ partial "play.html" (dict "audio" .audio "label" .letters) }}
+    <span class="gloss-example__letters">{{ .letters }}</span>
+  </div>
+  {{ range .rows }}
+  {{ $rows := . }}
+  <div class="gloss" role="table" aria-label="Word-by-word gloss">
+    {{ range $i, $_ := index $rows 0 }}
+    <span class="gloss__word" role="row">
+      {{ range $t, $row := $rows }}
+      <span class="gloss__{{ index $example.tiers $t }}" role="cell">{{ index $row $i }}</span>
+      {{ end }}
+    </span>
+    {{ end }}
+  </div>
+  {{ end }}
+  <figcaption>
+    <span class="gloss-example__en">'{{ .en }}'</span>
+    <code class="gloss-example__digits">{{ .digits }}</code>
+  </figcaption>
+</figure>

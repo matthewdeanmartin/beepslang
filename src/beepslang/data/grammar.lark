@@ -1,0 +1,47 @@
+// The grammar of one sentence. Terminals are word classes, not spellings: see function_words.toml.
+// Verb-final, modifiers before what they modify, every argument followed by its case word.
+// It is allowed to be ambiguous, like any human language; `beepslang check` counts the readings.
+
+start: opener* (statement EVID? MOOD?)?
+     | opener* fragment
+opener: INTJ COMMA?
+      | np VOC COMMA?
+fragment: np
+
+statement: full (CCONJ COMMA? full)*
+full: subordinate* main
+subordinate: clause SUBORD COMMA?
+
+// Only a main clause may contain commas, so a comma always ends any embedded clause before it.
+main: (topic COMMA?)? (arg COMMA?)* predicate
+clause: arg* predicate
+topic: np TOPIC
+arg: np CASE
+   | quote
+quote: clause EVID? MOOD? QUOT
+
+predicate: adverb* DEGREE? VERB+ AUX*
+         | np COP AUX*
+adverb: DEGREE? VERB ADV
+
+np: npcore (NCONJ npcore)*
+npcore: possessor? modifier* DEM? compound quantity*
+      | (PRON | DEM) quantity*
+      | clause NMLZ
+      | expr
+possessor: npcore GEN
+modifier: clause REL
+        | arg REL
+        | (number | MVAR) ORD
+compound: (NOUN | NAME)+
+quantity: QUANT | number
+
+// Arithmetic is verb-final too, so it comes out as reverse Polish: 2 SEP 3 PLUS
+expr: number
+    | MVAR
+    | expr SEP expr MATHOP
+number: MINUS? DIGIT+ (POINT DIGIT+)?
+
+%declare NOUN VERB NAME COMMA
+%declare CASE TOPIC REL GEN NMLZ QUOT DEM PRON QUANT DIGIT POINT MINUS ORD SEP MATHOP MVAR
+%declare NCONJ CCONJ SUBORD ADV DEGREE COP AUX EVID MOOD INTJ VOC

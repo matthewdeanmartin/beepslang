@@ -1,0 +1,8 @@
+{
+  "name": "beepslang-site",
+  "private": true,
+  "description": "Front-end dependencies for the beepslang website. Install with npm ci only.",
+  "dependencies": {
+    "@uswds/uswds": "3.14.0"
+  }
+}

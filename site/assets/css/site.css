@@ -1,0 +1,167 @@
+/* Additions to USWDS. Colours and fonts come from USWDS; this only lays out the language-specific parts. */
+
+.site-hero {
+  background-color: #1a4480;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 24px);
+}
+
+.site-h2 {
+  margin-top: 2.5rem;
+}
+
+.site-prose {
+  max-width: 72ch;
+}
+
+.site-cards {
+  margin-top: 3rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+  max-width: none;
+}
+
+.site-toc {
+  position: sticky;
+  top: 1rem;
+  align-self: flex-start;
+}
+
+.site-toc ul {
+  list-style: none;
+  padding-left: 0.75rem;
+}
+
+/* Play links */
+.beep-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: #fff;
+  background-color: #005ea2;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.beep-play:hover,
+.beep-play:focus {
+  background-color: #1a4480;
+  color: #fff;
+}
+
+.beep-play.is-playing {
+  background-color: #e5a000;
+  color: #1b1b1b;
+}
+
+/* Interlinear glosses: each word is a column, and the columns wrap together on narrow screens. */
+.gloss-example {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-left: 0.5rem solid #73b3e7;
+  background: #f0f0f0;
+}
+
+.gloss-example__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.gloss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0;
+}
+
+.gloss__word {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.gloss__letters {
+  font-weight: 700;
+}
+
+.gloss__say {
+  font-style: italic;
+  color: #565c65;
+}
+
+.gloss__gloss {
+  color: #1a4480;
+}
+
+.gloss-example figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gloss-example__digits {
+  color: #565c65;
+  font-size: 0.85rem;
+}
+
+/* The beep chart */
+.beep-chart td {
+  vertical-align: top;
+}
+
+.beep-cell {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 0.5rem;
+  align-items: center;
+}
+
+.beep-cell .beep-play {
+  grid-row: span 3;
+}
+
+.beep-cell__letters {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.beep-cell__perform {
+  color: #565c65;
+}
+
+/* Dictionary */
+.site-filter {
+  margin: 1.5rem 0 1rem;
+}
+
+.site-dictionary td,
+.site-dictionary th {
+  vertical-align: middle;
+}
+
+.site-word {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-facts dt {
+  font-weight: 700;
+}
+
+.site-facts dd {
+  margin: 0;
+}

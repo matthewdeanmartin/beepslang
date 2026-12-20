@@ -1,0 +1,41 @@
+# 24 phonemes = 6 manners x 4 contours. Code digit 1 is the manner, digit 2 the contour.
+# The letters follow the beeps loosely: noisy short = stops, noisy long = fricatives,
+# buzzy = voiced consonants, pure = vowels. Long pure beeps are written and said as glides (ai, ei, au,
+# oi), because English speakers can't hear vowel length.
+
+[[manner]]
+name = "noisy short"
+kind = "C"
+letters = ["p", "t", "k", "ch"]
+[[manner]]
+name = "noisy long"
+kind = "C"
+letters = ["f", "s", "h", "sh"]
+[[manner]]
+name = "buzzy short"
+kind = "C"
+letters = ["b", "d", "g", "j"]
+[[manner]]
+name = "buzzy long"
+kind = "C"
+letters = ["m", "n", "l", "r"]
+[[manner]]
+name = "pure short"
+kind = "V"
+letters = ["a", "i", "u", "o"]
+[[manner]]
+name = "pure long"
+kind = "V"
+letters = ["ai", "ei", "au", "oi"]
+
+# How different two beeps sound, 0 (same) to 1. Used by the coiner and the spell checker.
+# `beepslang quiz` shows which pairs people really confuse; lower those numbers and recoin.
+[distance]
+timbre = 1.0          # noisy vs buzzy
+length = 0.5          # short vs long
+flat_rise = 0.7
+flat_fall = 0.7
+flat_warble = 0.8
+rise_fall = 0.6
+rise_warble = 0.9
+fall_warble = 0.9

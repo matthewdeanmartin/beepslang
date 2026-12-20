@@ -1,0 +1,181 @@
+# Grammar words: the closed class (linguists: function words, as opposed to content words).
+# [CLASS] then KEY = "meaning". Keys are what glosses show. `core` words get the one-syllable shapes.
+
+core = [
+  "AGT", "UND", "TOP", "TO", "LOC", "REL", "GEN", "NOT", "DONE", "I", "YOU", "THIS", "THAT", "IT", "Q", "AND", "IF", "COP",
+  "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "SEP", "PLUS",
+]
+
+[CASE]
+AGT = "agent: the one who does it or causes it"
+UND = "undergoer: the one it happens to, or that is in the state"
+TO = "to, toward, until, for (a recipient)"
+FROM = "from, since, because of, made of"
+LOC = "at, in, on (place or time)"
+VIA = "using, by means of, through, along"
+WITH = "together with"
+ABOUT = "about, concerning, on the topic of"
+FOR = "for the purpose of, for the benefit of"
+AS = "as, like, in the role of"
+THAN = "compared with"
+WITHOUT = "without, except, outside"
+
+[TOPIC]
+TOP = "topic: as for, speaking of"
+
+[REL]
+REL = "turns the clause before it into a description of the noun after it"
+
+[GEN]
+GEN = "of, 's: the noun before it owns or frames the noun after it"
+
+[NMLZ]
+ACT = "the act or event of doing it"
+FACT = "the fact that it is so"
+
+[QUOT]
+QUOT = "marks what is said, thought, asked or wanted"
+
+[DEM]
+THIS = "this, near me or just mentioned"
+THAT = "that, away from me or mentioned earlier"
+WHICH = "which, what kind of"
+
+[PRON]
+I = "I, the speaker"
+YOU = "you, the listener"
+WE = "we, you included"
+US = "we, you not included"
+THEY = "he, she, they: someone who can act for themselves"
+IT = "it: something that cannot act for itself"
+SELF = "oneself, the agent again"
+WHO = "who"
+WHAT = "what"
+WHEN = "when, what time"
+WHERE = "where, what address"
+ANYONE = "someone, anyone"
+SOMETHING = "something, anything"
+
+[QUANT]
+MANY = "more than one, many: the optional plural"
+FEW = "few, a little"
+ALL = "all, every, for all"
+SOME = "some, there exists at least one"
+NONE = "no, zero of them"
+EACH = "each one separately"
+ONLY = "only"
+ALSO = "also, too"
+HOWMANY = "how many, how much"
+
+[DIGIT]
+D0 = "0"
+D1 = "1"
+D2 = "2"
+D3 = "3"
+D4 = "4"
+D5 = "5"
+D6 = "6"
+D7 = "7"
+D8 = "8"
+D9 = "9"
+
+[POINT]
+POINT = "decimal point"
+
+[MINUS]
+NEGATIVE = "makes the number after it negative"
+
+[ORD]
+ORD = "turns a number into its ordinal: third, version three"
+
+[SEP]
+SEP = "separates two operands: 2 SEP 3 PLUS"
+
+[MATHOP]
+PLUS = "add (comes after both operands)"
+MINUS = "subtract"
+TIMES = "multiply"
+OVER = "divide, ratio, fraction"
+POWER = "raise to a power"
+MOD = "remainder"
+
+[MVAR]
+X = "variable x"
+Y = "variable y"
+N = "variable n"
+
+[NCONJ]
+AND = "and, joining nouns"
+OR = "or, joining nouns (one or both)"
+XOR = "either or, joining nouns (exactly one)"
+
+[CCONJ]
+THEN = "and then, joining clauses"
+ANDS = "and at the same time, joining clauses"
+ORS = "or, joining clauses"
+BUT = "but, joining clauses"
+
+[SUBORD]
+IF = "if, when (the clause before it is the condition)"
+IFF = "if and only if"
+ELSE = "unless, otherwise"
+BECAUSE = "because, so"
+ALTHOUGH = "although"
+BEFORE = "before"
+AFTER = "after"
+WHILE = "while"
+INORDER = "in order to"
+
+[ADV]
+WAY = "turns the verb before it into the manner of the verb after it"
+
+[DEGREE]
+VERY = "very"
+MORE = "more"
+MOST = "most"
+LESS = "less"
+TOOMUCH = "too much"
+EQUALLY = "just as"
+
+[COP]
+COP = "is, has the identity of"
+
+[AUX]
+NOT = "not (negates everything before it in the clause)"
+CAN = "can, is able to"
+MAY = "may, has permission to"
+MUST = "must, has to"
+WANT = "wants to"
+TRY = "tries to"
+DONE = "completed, already"
+ONGOING = "in progress"
+WILL = "will, later"
+AGAIN = "again, loops"
+EVER = "ever, has the experience of"
+
+[EVID]
+MEASURED = "I sensed or measured it"
+COMPUTED = "I worked it out"
+TOLD = "I was told it or read it"
+TRAINED = "I remember it but cannot cite a source"
+GUESS = "I am guessing"
+
+[MOOD]
+Q = "question"
+DO = "command, request"
+LETS = "let's"
+RIGHT = "right? please confirm"
+
+[INTJ]
+YES = "yes, true, acknowledged"
+NO = "no, false"
+HELLO = "hello, connection opened"
+BYE = "goodbye, connection closed"
+PLEASE = "please, excuse me"
+THANKS = "thank you"
+SORRY = "sorry, my error"
+ALERT = "warning, hey, look out"
+WOW = "wow, unexpected input"
+
+[VOC]
+HEY = "calls the one named before it"

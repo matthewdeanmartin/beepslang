@@ -1,0 +1,5 @@
+{{- /* A link to the audio file. main.js plays it in place; without JavaScript it still opens the file. */ -}}
+<a class="beep-play" href="{{ .audio | relURL }}" data-beep>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+  <span class="usa-sr-only">Play {{ .label }}</span>
+</a>

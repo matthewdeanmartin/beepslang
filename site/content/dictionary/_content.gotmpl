@@ -1,0 +1,10 @@
+{{/* One page per word, made from data/lexicon.json, which `beepslang export` writes. */}}
+{{ range hugo.Data.lexicon }}
+  {{ $.AddPage (dict
+    "path" .form
+    "title" (printf "%s: %s" .form .key)
+    "kind" "page"
+    "params" (dict "word" .)
+    "content" (dict "mediaType" "text/markdown" "value" "")
+  ) }}
+{{ end }}

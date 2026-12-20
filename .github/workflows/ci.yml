@@ -1,0 +1,60 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.15 is the development version. 3.14 is what Pyodide runs, so the website depends on it.
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.15', '3.14']
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - name: Lint, and check that forms.toml matches the data files
+        shell: bash
+        run: |
+          uv run --locked ruff check
+          uv run --locked ruff format --check
+          uv run --locked beepslang coin --check
+      - name: Test
+        shell: bash
+        run: uv run --locked pytest -q
+
+  audit:
+    name: Python dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - name: Audit the locked Python dependencies
+        run: |
+          uv export --frozen --all-groups --no-emit-project --no-hashes --output-file "$RUNNER_TEMP/requirements.txt"
+          uv tool run --no-build --python 3.14 pip-audit==2.10.1 --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt"

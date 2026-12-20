@@ -1,0 +1,53 @@
+name: Workflow audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/**']
+  pull_request:
+    paths: ['.github/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zizmor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: zizmor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Audit workflow definitions
+        run: |
+          pipx install zizmor==1.33.1
+          zizmor --offline --persona pedantic --format sarif .github > "$RUNNER_TEMP/zizmor.sarif"
+          zizmor --offline --persona pedantic .github
+      - uses: actions/upload-artifact@v7.0.2
+        if: always() && github.event_name != 'pull_request'
+        with:
+          name: workflow-audit
+          path: ${{ runner.temp }}/zizmor.sarif
+
+  report:
+    name: Upload findings to code scanning
+    needs: audit
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      security-events: write # to upload the SARIF report to code scanning
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: workflow-audit
+      - uses: github/codeql-action/upload-sarif@v4.39.7
+        with:
+          sarif_file: zizmor.sarif
+          category: zizmor

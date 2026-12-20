@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="usa-hero site-hero" aria-label="Introduction">
+  <div class="grid-container">
+    <div class="usa-hero__callout">
+      <h1 class="usa-hero__heading">
+        <span class="usa-hero__heading--alt">beepslang</span>
+        A language of beeps, for robots and people
+      </h1>
+      <p>24 beeps, at most 750 words, no tones, and grammar a parser can check.</p>
+      <a class="usa-button" href="{{ "sounds/" | relURL }}">Hear the sounds</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid-container usa-section">
+  <div class="grid-row grid-gap">
+    <div class="tablet:grid-col-7 usa-prose">
+      {{ .Content }}
+    </div>
+    <div class="tablet:grid-col-5">
+      <h2 class="site-h2">Try one</h2>
+      {{ with index (where hugo.Data.examples "keys" "robot AGT file UND delete DONE.") 0 }}
+      {{ partial "gloss.html" . }}
+      {{ end }}
+    </div>
+  </div>
+
+  <ul class="usa-card-group site-cards">
+    {{ range site.Menus.main }}
+    <li class="usa-card tablet:grid-col-4">
+      <div class="usa-card__container">
+        <div class="usa-card__header"><h2 class="usa-card__heading">{{ .Name }}</h2></div>
+        <div class="usa-card__body"><p>{{ with .Page }}{{ .Description }}{{ end }}</p></div>
+        <div class="usa-card__footer"><a class="usa-button usa-button--outline" href="{{ .URL }}">Open {{ .Name | lower }}</a></div>
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

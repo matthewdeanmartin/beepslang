@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="grid-container usa-section">
+  <div class="usa-prose site-prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </div>
+  {{ $topics := slice }}
+  {{ range hugo.Data.examples }}{{ $topics = $topics | append .topic }}{{ end }}
+  {{ range uniq $topics }}
+  {{ $topic := . }}
+  <h2 class="site-h2" id="{{ $topic | urlize }}">{{ $topic | title }}</h2>
+  {{ range where hugo.Data.examples "topic" $topic }}
+  {{ partial "gloss.html" . }}
+  {{ end }}
+  {{ end }}
+
+  <h2 class="site-h2" id="relex">Is it English in disguise?</h2>
+  <div class="usa-prose">
+    <p>A relex is a language that is really English with new words. Its word-by-word gloss reads almost like the
+      English translation. This score measures how much our glosses read like their translations, next to
+      glosses of a few real languages. The control is made up: English words in English order, with a new
+      spelling.</p>
+  </div>
+  <table class="usa-table usa-table--compact">
+    <thead><tr><th scope="col">Language</th><th scope="col">Reads like English</th></tr></thead>
+    <tbody>
+      {{ range sort hugo.Data.relex "score" "desc" }}
+      <tr><td>{{ .name }}</td><td>{{ math.Round (mul .score 100) }}%</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+{{ end }}

@@ -1,0 +1,47 @@
+{{ define "main" }}
+<div class="grid-container usa-section">
+  <div class="usa-prose site-prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </div>
+
+  <table class="usa-table usa-table--borderless beep-chart">
+    <caption>The 24 beeps. Rows are timbre and length; columns are contour. Each cell shows the letter, its digit
+      code, and how to perform it.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Timbre and length</th>
+        {{ range slice "flat" "rise" "fall" "warble" }}<th scope="col">{{ . }}</th>{{ end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{ range $row := seq 0 5 }}
+      {{ $beeps := after (mul $row 4) hugo.Data.beeps | first 4 }}
+      <tr>
+        <th scope="row">{{ (index $beeps 0).timbre }}, {{ (index $beeps 0).length }}</th>
+        {{ range $beeps }}
+        <td>
+          <span class="beep-cell">
+            {{ partial "play.html" (dict "audio" .audio "label" .letters) }}
+            <span class="beep-cell__letters">{{ .letters }}</span>
+            <code>{{ .digits }}</code>
+            <span class="beep-cell__perform" title="{{ .perform_how }}">{{ .perform }}</span>
+          </span>
+        </td>
+        {{ end }}
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+
+  <h2 class="site-h2">Saying them</h2>
+  <table class="usa-table usa-table--striped usa-table--compact">
+    <thead><tr><th scope="col">Letter</th><th scope="col">IPA</th><th scope="col">Respelling</th><th scope="col">Say it like</th><th scope="col">Perform it</th></tr></thead>
+    <tbody>
+      {{ range hugo.Data.beeps }}
+      <tr><td><b>{{ .letters }}</b></td><td>{{ .ipa }}</td><td>{{ .say }}</td><td>{{ .like }}</td><td>{{ .perform_how }}</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+{{ end }}

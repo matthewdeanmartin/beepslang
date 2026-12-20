@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="grid-container usa-section">
+  <div class="grid-row grid-gap">
+    <article class="desktop:grid-col-9 usa-prose site-prose">
+      {{ if not (strings.Contains .RawContent "\n# ") }}<h1>{{ .Title }}</h1>{{ end }}
+      {{ .Content }}
+    </article>
+    {{ if ge (len .Fragments.Headings) 1 }}
+    <aside class="desktop:grid-col-3 site-toc" aria-label="On this page">
+      <nav class="usa-in-page-nav__nav">
+        <h2 class="usa-in-page-nav__heading">On this page</h2>
+        {{ .TableOfContents }}
+      </nav>
+    </aside>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

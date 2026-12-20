@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="grid-container usa-section">
+  <div class="usa-prose site-prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <p>{{ len hugo.Data.lexicon }} words: {{ len (where hugo.Data.lexicon "grammar" true) }} grammar words and
+      {{ len (where hugo.Data.lexicon "grammar" false) }} content words.</p>
+  </div>
+
+  <form class="usa-search usa-search--small site-filter" role="search" onsubmit="return false">
+    <label class="usa-sr-only" for="dictionary-filter">Filter the dictionary</label>
+    <input class="usa-input" id="dictionary-filter" type="search" placeholder="Filter: a word, key or meaning" data-filter="#dictionary">
+  </form>
+
+  <div class="usa-table-container--scrollable" tabindex="0">
+    <table class="usa-table usa-table--striped usa-table--compact site-dictionary" id="dictionary">
+      <caption class="usa-sr-only">Every word in beepslang</caption>
+      <thead>
+        <tr>
+          <th scope="col">Word</th><th scope="col"><span class="usa-sr-only">Play</span></th><th scope="col">Say</th>
+          <th scope="col">Digits</th><th scope="col">Gloss</th><th scope="col">Class</th><th scope="col">Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range hugo.Data.lexicon }}
+        <tr>
+          <th scope="row"><a class="usa-link" href="{{ printf "dictionary/%s/" .form | relURL }}">{{ .form }}</a></th>
+          <td>{{ partial "play.html" (dict "audio" .audio "label" .form) }}</td>
+          <td>{{ .say }}</td>
+          <td><code>{{ .digits }}</code></td>
+          <td>{{ .key }}</td>
+          <td>{{ .cls | lower }}</td>
+          <td>{{ .meaning }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{ end }}

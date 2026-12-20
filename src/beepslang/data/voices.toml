@@ -1,0 +1,36 @@
+# Sound parameters. Nothing here changes the language, only how it is rendered.
+# Pitch is relative: `base_hz` can be anything, the contours are what matters.
+
+[default]
+sample_rate = 22050
+base_hz = 900.0         # pitch of a flat beep
+glide_octaves = 1.0     # how far a rise or fall travels, centred on base_hz
+warble_octaves = 0.35   # depth of a warble, each way
+warble_hz = 24.0        # speed of a warble
+min_warbles = 2.5       # a short warble speeds up to fit this many cycles
+phoneme_gap = 0.018     # seconds of silence
+word_gap = 0.16
+comma_gap = 0.35
+sentence_gap = 0.6
+tempo = 1.0             # 2.0 = twice as fast
+volume = 0.6
+noise_hz = 260.0        # bandwidth of the hiss in noisy beeps
+buzz_harmonics = 9
+seconds = { "noisy short" = 0.10, "noisy long" = 0.20, "buzzy short" = 0.10, "buzzy long" = 0.20, "pure short" = 0.14, "pure long" = 0.30 }
+# Pure tones sound quieter than buzzes at the same amplitude, so balance them.
+gain = { noisy = 1.0, buzzy = 0.8, pure = 0.9 }
+
+# Other voices only list what differs from default.
+[tiny]
+base_hz = 1700.0
+tempo = 1.35
+
+[heavy]
+base_hz = 380.0
+tempo = 0.8
+noise_hz = 140.0
+buzz_harmonics = 16
+
+[teacher]
+tempo = 0.65
+word_gap = 0.4

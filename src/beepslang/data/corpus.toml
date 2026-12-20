@@ -1,0 +1,192 @@
+# Example sentences, written in dictionary keys so they survive recoining. Every one must pass `check`.
+
+[[example]]
+topic = "basics"
+keys = "HELLO."
+en = "Hello."
+[[example]]
+topic = "basics"
+keys = "robot AGT file UND delete DONE."
+en = "The robot deleted the file."
+[[example]]
+topic = "basics"
+keys = "I TOP robot COP."
+en = "I am a robot."
+[[example]]
+topic = "basics"
+keys = "THIS UND machine COP NOT."
+en = "This is not a machine."
+[[example]]
+topic = "basics"
+keys = "YOU AGT WHAT UND desire Q."
+en = "What do you want?"
+[[example]]
+topic = "basics"
+keys = "YOU GEN battery UND empty Q."
+en = "Is your battery empty?"
+[[example]]
+topic = "basics"
+keys = "PLEASE, port UND open DO."
+en = "Please open the door."
+[[example]]
+topic = "basics"
+keys = "=Matiju HEY, THIS UND see DO."
+en = "Matthew, look at this."
+
+[[example]]
+topic = "cause"
+keys = "port UND open DONE."
+en = "The door opened."
+[[example]]
+topic = "cause"
+keys = "robot AGT port UND open DONE."
+en = "The robot opened the door."
+[[example]]
+topic = "cause"
+keys = "THAT video AGT child UND afraid DONE."
+en = "That video scared the child."
+
+[[example]]
+topic = "describing"
+keys = "red REL light MANY UND shine ONGOING."
+en = "The red lights are blinking."
+[[example]]
+topic = "describing"
+keys = "THEY AGT write REL code UND VERY beautiful."
+en = "The code they wrote is very elegant."
+[[example]]
+topic = "describing"
+keys = "robot ABOUT REL file UND WHERE LOC exist Q."
+en = "Where is the book about robots?"
+[[example]]
+topic = "describing"
+keys = "THIS chip UND THAT chip THAN MORE fast."
+en = "This chip is faster than that chip."
+
+[[example]]
+topic = "numbers"
+keys = "2 SEP 3 PLUS UND 5 COP."
+en = "Two plus three is five."
+[[example]]
+topic = "numbers"
+keys = "2 SEP 3 PLUS SEP 4 TIMES UND 20 COP COMPUTED."
+en = "Two plus three, times four, is twenty; I worked it out."
+[[example]]
+topic = "numbers"
+keys = "room LOC robot 12 UND exist MEASURED."
+en = "There are twelve robots in the room; I counted."
+[[example]]
+topic = "numbers"
+keys = "temperature UND -3.5 COP."
+en = "The temperature is minus three point five."
+[[example]]
+topic = "numbers"
+keys = "3 ORD version UND broken."
+en = "Version three is broken."
+
+[[example]]
+topic = "logic"
+keys = "N UND prime IF, N UND 1 THAN greater."
+en = "If n is prime, then n is greater than one."
+[[example]]
+topic = "logic"
+keys = "X UND even IFF, X SEP 2 MOD UND 0 COP."
+en = "The remainder of x divided by two is zero if and only if x is even."
+[[example]]
+topic = "logic"
+keys = "robot ALL UND conscious NOT."
+en = "Not every robot is conscious."
+[[example]]
+topic = "logic"
+keys = "THIS sentence UND true NOT."
+en = "This sentence is not true."
+[[example]]
+topic = "logic"
+keys = "answer TOP truth XOR falsehood COP."
+en = "The answer is either true or false."
+
+[[example]]
+topic = "evidence"
+keys = "computer UND dead TOLD."
+en = "The server is down, I read."
+
+[[example]]
+topic = "machine learning"
+keys = "language_model AGT answer UND know NOT BUT, answer UND hallucinate DONE."
+en = "The model did not know the answer but made one up."
+[[example]]
+topic = "machine learning"
+keys = "context_window UND full IF, old REL message MANY UND lose WILL."
+en = "When the context window fills up, the old messages will be lost."
+[[example]]
+topic = "machine learning"
+keys = "human AGT reward UND give BECAUSE, agent AGT task UND finished TRY."
+en = "The agent tries to finish the task because a person rewards it."
+[[example]]
+topic = "machine learning"
+keys = "YOU AGT tool VIA internet LOC answer UND search CAN Q."
+en = "Can you use a tool to look for the answer online?"
+[[example]]
+topic = "machine learning"
+keys = "I AGT I UND conscious QUOT say NOT."
+en = "I do not say that I am conscious."
+
+[[example]]
+topic = "internet"
+keys = "bot AGT social_media LOC spam MANY UND send EVER."
+en = "The bot has sent spam on social media before."
+[[example]]
+topic = "internet"
+keys = "password UND YOU AGT stranger TO give NOT DO."
+en = "Do not give your password to strangers."
+[[example]]
+topic = "internet"
+keys = "website UND open CAN NOT BECAUSE, internet UND broken GUESS."
+en = "The internet is probably broken, since the website will not open."
+
+[[example]]
+topic = "people"
+keys = "coffee FOR WE AGT move LETS."
+en = "Let's go for coffee."
+[[example]]
+topic = "people"
+keys = "I GEN boss AGT rain UND happen WILL QUOT say DONE."
+en = "My boss said that it will rain."
+[[example]]
+topic = "people"
+keys = "child AGT fast WAY run THEN, laugh DONE."
+en = "The child ran quickly and then laughed."
+[[example]]
+topic = "people"
+keys = "human AGT afraid ACT UND conceal CAN."
+en = "People can hide fear."
+
+# Word-by-word glosses of real sentences in other languages, for `beepslang relex`.
+# They are different sentences from ours, so compare the scores loosely.
+[compare]
+# A made-up control: English words in English order. It shows what a pure relex scores.
+"English relex (control)" = [
+  ["the robot delete the file", "The robot deleted the file."],
+  ["what do you want", "What do you want?"],
+  ["the door open", "The door opened."],
+  ["this chip is fast than that chip", "This chip is faster than that chip."],
+]
+"Mandarin" = [
+  ["I yesterday read PFV that three CLF book", "I read those three books yesterday."],
+  ["he than I tall", "He is taller than me."],
+  ["you like what music", "What music do you like?"],
+  ["red REL car at house front", "The red car is in front of the house."],
+  ["because rain so I not go", "I did not go because it rained."],
+]
+"Toki Pona" = [
+  ["person PRED talk to I", "The person talks to me."],
+  ["I eat OBJ fruit", "I eat fruit."],
+  ["they PRED want see OBJ house", "They want to see the house."],
+  ["house I PRED big", "My house is big."],
+]
+"Japanese" = [
+  ["I TOP book OBJ read", "I read a book."],
+  ["he SUBJ buy car TOP red", "The car he bought is red."],
+  ["rain SUBJ fall because go not", "I did not go because it rained."],
+  ["robot SUBJ file OBJ delete", "The robot deleted the file."],
+]

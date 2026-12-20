@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ $w := .Params.word }}
+<div class="grid-container usa-section">
+  <nav class="usa-breadcrumb" aria-label="Breadcrumbs">
+    <ol class="usa-breadcrumb__list">
+      <li class="usa-breadcrumb__list-item"><a class="usa-breadcrumb__link" href="{{ "dictionary/" | relURL }}"><span>Dictionary</span></a></li>
+      <li class="usa-breadcrumb__list-item usa-current" aria-current="page"><span>{{ $w.form }}</span></li>
+    </ol>
+  </nav>
+  <h1 class="site-word">{{ partial "play.html" (dict "audio" $w.audio "label" $w.form) }} {{ $w.form }}</h1>
+  <p class="usa-intro">{{ $w.meaning }}</p>
+
+  <dl class="site-facts">
+    <dt>Gloss key</dt><dd><code>{{ $w.key }}</code></dd>
+    <dt>Digits</dt><dd><code>{{ $w.digits }}</code></dd>
+    <dt>Say it</dt><dd>{{ $w.say }} <span class="text-base">{{ $w.ipa }}</span></dd>
+    <dt>Perform it</dt><dd>{{ $w.perform }}</dd>
+    <dt>Class</dt><dd>{{ if $w.grammar }}grammar word: {{ $w.cls }}{{ else }}{{ $w.cls | lower }}, {{ replace $w.domain "_" " " }}{{ end }}</dd>
+    {{ with $w.frame }}<dt>Verb frame</dt><dd>{{ . }}: {{ index (dict "u" "a state or change; its argument is UND, and adding AGT means causing it" "a" "an activity its AGT does alone" "t" "AGT does something to UND" "q" "AGT does something to UND, or to a quoted clause") . }}</dd>{{ end }}
+  </dl>
+
+  {{ $uses := slice }}
+  {{ range hugo.Data.examples }}
+    {{ if in (split (replaceRE `[.,]` "" .keys) " ") $w.key }}{{ $uses = $uses | append . }}{{ end }}
+  {{ end }}
+  {{ with $uses }}
+  <h2 class="site-h2">In examples</h2>
+  {{ range . }}{{ partial "gloss.html" . }}{{ end }}
+  {{ end }}
+</div>
+{{ end }}

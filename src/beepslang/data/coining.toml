@@ -1,0 +1,35 @@
+# Every word form is a pure function of this file, phonology.toml, the word lists and coinlog.txt.
+# Don't like how it sounds? Change the seed or a knob, then run `beepslang coin`.
+seed = 2026
+
+# How many random candidates to try per word. More = words sound more different from each other.
+candidates = 60
+
+# Relative frequency of each phoneme. Missing = 1.0. Raise the warbles for a chattier robot.
+[phoneme_weights]
+sh = 0.7
+ch = 0.7
+j = 0.7
+ai = 0.6
+ei = 0.6
+au = 0.6
+oi = 0.6
+
+# Word shapes. C consonant, V any vowel, S short vowel, L long vowel.
+# The shapes keep the classes apart, so a grammar word can never be a content word:
+#   grammar: one syllable, or starts with a vowel
+#   content: two syllables, starts with a consonant
+#   names:   three or more syllables (not coined; see syntax.py)
+[shapes]
+core = ["CV"]
+grammar = ["VCV"]
+content = ["CVCV"]
+
+# Letter sequences no word may contain, because of how they read in English or other languages.
+[avoid]
+substrings = [
+  "fuk", "fauk", "shit", "sheit", "kak", "kaik", "paupau", "pupu", "pipi", "peipei", "dik", "deik", "kok", "koik",
+  "nig", "neig", "fag", "faig", "puta", "pauta", "puto", "kulo", "tit", "teit", "bubi", "baubei", "hoho", "homo",
+  "jap", "jaip", "gauk", "guk", "kaun", "paki", "paikei", "pedo", "nazi", "hauka", "huka", "muda", "mauda",
+  "heila", "jihad", "suka", "sauka", "pusi", "pausei", "pisi", "peisei", "deipei", "chink", "shaga", "bicha", "kuni", "kunei",
+]

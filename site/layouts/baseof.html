@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}: a language for robots{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="stylesheet" href="{{ "uswds/css/uswds.min.css" | relURL }}">
+  {{ with resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  <script src="{{ "uswds/js/uswds-init.min.js" | relURL }}"></script>
+</head>
+<body>
+  <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+  <header class="usa-header usa-header--basic">
+    <div class="usa-nav-container">
+      <div class="usa-navbar">
+        <div class="usa-logo">
+          <em class="usa-logo__text"><a href="{{ "/" | relURL }}" title="Home">beepslang</a></em>
+        </div>
+        <button type="button" class="usa-menu-btn">Menu</button>
+      </div>
+      <nav aria-label="Primary navigation" class="usa-nav">
+        <button type="button" class="usa-nav__close">
+          <img src="{{ "uswds/img/usa-icons/close.svg" | relURL }}" role="img" alt="Close">
+        </button>
+        <ul class="usa-nav__primary usa-accordion">
+          {{ $current := . }}
+          {{ range site.Menus.main }}
+          <li class="usa-nav__primary-item">
+            <a href="{{ .URL }}" class="usa-nav-link{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} usa-current{{ end }}"><span>{{ .Name }}</span></a>
+          </li>
+          {{ end }}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="usa-overlay"></div>
+
+  <main id="main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="usa-footer usa-footer--slim">
+    <div class="usa-footer__primary-section">
+      <div class="grid-container site-footer">
+        <p>beepslang is a constructed language, made for fun. Its tools and this site are
+          <a class="usa-link" href="{{ site.Params.repo }}">open source</a> under the MIT license.</p>
+        <p>The site uses the <a class="usa-link" href="https://designsystem.digital.gov/">US Web Design System</a>
+          for its look. It is not a government website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ "uswds/js/uswds.min.js" | relURL }}"></script>
+  {{ with resources.Get "js/main.js" | js.Build (dict "target" "es2020" "minify" true) | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+</body>
+</html>

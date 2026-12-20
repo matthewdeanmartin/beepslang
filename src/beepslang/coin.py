@@ -1,0 +1,111 @@
+"""Coin word forms. Same inputs, same words.
+
+Each word is chosen to sound unlike the words before it, so the order matters. coinlog.txt records that
+order, one "group key" line per coinage. It only ever grows: a new word or a reroll is a new last line, so it
+can't disturb any other word. A key's last line wins. Forms it had before, and those of deleted words, stay
+reserved.
+"""
+
+import random
+from collections import defaultdict
+
+import numpy as np
+
+from .lexicon import MAX_LEXEMES, Lexeme, Phonology, load_meanings, load_toml, phonology, read_data
+
+SLOTS = {
+    "C": lambda p: p.kind == "C",
+    "V": lambda p: p.kind == "V",
+    "S": lambda p: p.kind == "V" and p.manner_name.endswith("short"),
+    "L": lambda p: p.kind == "V" and p.manner_name.endswith("long"),
+}
+
+
+def check_shapes(shapes: dict[str, list[str]]) -> None:
+    """Refuse shapes that would let a grammar word look like a content word or a name."""
+    for group, options in shapes.items():
+        for shape in options:
+            kinds = shape.replace("S", "V").replace("L", "V")
+            syllables = kinds.count("V")
+            if "CC" in kinds or "VV" in kinds or not kinds.endswith("V"):
+                raise ValueError(f"shape {shape}: C and V must alternate, ending in a vowel")
+            looks_like_content = syllables == 2 and kinds[0] == "C"
+            if syllables > 2 or looks_like_content != (group == "content"):
+                raise ValueError(f"shape {shape} would make {group} words look like another class")
+
+
+def group_of(lex: Lexeme) -> str:
+    return "core" if lex.core else "grammar" if lex.is_grammar else "content"
+
+
+def read_log() -> list[tuple[str, str]]:
+    lines = (line for line in read_data("coinlog.txt").splitlines() if line and not line.startswith("#"))
+    return [tuple(line.split()) for line in lines]
+
+
+def render_log(log: list[tuple[str, str]]) -> str:
+    head = "# Every coinage in order. Written by `beepslang coin` and `beepslang reroll`. See coin.py.\n"
+    return head + "".join(f"{group} {key}\n" for group, key in log)
+
+
+def extend_log(log: list[tuple[str, str]], lexemes: list[Lexeme]) -> list[tuple[str, str]]:
+    """Add the words that have no line yet, or that moved to another group. Common grammar words go first."""
+    current = {key: group for group, key in log}
+    missing = [(group_of(x), x.key) for x in lexemes if current.get(x.key) != group_of(x)]
+    return log + sorted(missing, key=lambda entry: ("core", "grammar", "content").index(entry[0]))
+
+
+def check_lexemes(lexemes: list[Lexeme]) -> None:
+    keys = [x.key for x in lexemes]
+    if len(keys) > MAX_LEXEMES:
+        raise ValueError(f"{len(keys)} lexemes; the limit is {MAX_LEXEMES}")
+    if len(set(keys)) != len(keys):
+        raise ValueError(f"duplicate keys: {sorted({k for k in keys if keys.count(k) > 1})}")
+
+
+def coin(log: list[tuple[str, str]], phon: Phonology, params: dict) -> dict[str, str]:
+    """The current form of every key in the log."""
+    check_shapes(params["shapes"])
+    slots = {c: [i for i, p in enumerate(phon.phonemes) if test(p)] for c, test in SLOTS.items()}
+    weights = [params["phoneme_weights"].get(p.letters, 1.0) for p in phon.phonemes]
+    matrix = np.array(phon.matrix)
+    avoid = params["avoid"]["substrings"]
+    taken: dict[str, list[list[int]]] = defaultdict(list)
+    forms: dict[str, str] = {}
+
+    times: dict[str, int] = defaultdict(int)
+
+    for group, key in log:
+        rng = random.Random(f"{params['seed']}/{key}/{times[key]}")
+        times[key] += 1
+        options = []
+        for _ in range(params["candidates"] * 50):
+            shape = rng.choice(params["shapes"][group])
+            word = [rng.choices(slots[c], [weights[i] for i in slots[c]])[0] for c in shape]
+            letters = "".join(phon.phonemes[i].letters for i in word)
+            if word not in taken[shape] and not any(bad in letters for bad in avoid):
+                options.append((shape, word, letters))
+                if len(options) == params["candidates"]:
+                    break
+        if not options:
+            raise ValueError(f"no room left for {key}: add shapes to coining.toml")
+        # Keep the option whose nearest neighbour is furthest away.
+        scores = np.full(len(options), 99.0)
+        for shape in {o[0] for o in options if taken[o[0]]}:
+            rows = [i for i, o in enumerate(options) if o[0] == shape]
+            mine, others = np.array([options[i][1] for i in rows]), np.array(taken[shape])
+            scores[rows] = matrix[mine[:, None, :], others[None, :, :]].sum(axis=2).min(axis=1)
+        shape, word, forms[key] = options[int(scores.argmax())]
+        taken[shape].append(word)
+    return forms
+
+
+def coin_from_data(log: list[tuple[str, str]], **overrides) -> str:
+    """The text of forms.toml for a log and the current data files."""
+    lexemes = load_meanings()
+    check_lexemes(lexemes)
+    forms = coin(log, phonology(), load_toml("coining.toml") | overrides)
+    head = (
+        "# GENERATED by `beepslang coin`. Don't edit: change coining.toml or run `beepslang reroll WORD`.\n"
+    )
+    return head + "[forms]\n" + "".join(f'{x.key} = "{forms[x.key]}"\n' for x in lexemes)

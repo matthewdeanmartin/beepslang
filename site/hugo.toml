@@ -1,0 +1,55 @@
+baseURL = "https://matthewdeanmartin.github.io/beepslang/"
+title = "beepslang"
+locale = "en-US"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+description = "An engineered language of beeps for robots, that humans can learn too."
+repo = "https://github.com/matthewdeanmartin/beepslang"
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+
+[menus]
+[[menus.main]]
+name = "Sounds"
+pageRef = "/sounds"
+weight = 10
+[[menus.main]]
+name = "Phonetics"
+pageRef = "/phonetics"
+weight = 20
+[[menus.main]]
+name = "Grammar"
+pageRef = "/grammar"
+weight = 30
+[[menus.main]]
+name = "Examples"
+pageRef = "/examples"
+weight = 40
+[[menus.main]]
+name = "Dictionary"
+pageRef = "/dictionary"
+weight = 50
+
+# USWDS is installed by `npm ci` and served as is. Mounting replaces the defaults, so list them too.
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "node_modules/@uswds/uswds/dist/css"
+target = "static/uswds/css"
+[[module.mounts]]
+source = "node_modules/@uswds/uswds/dist/fonts"
+target = "static/uswds/fonts"
+[[module.mounts]]
+source = "node_modules/@uswds/uswds/dist/img"
+target = "static/uswds/img"
+[[module.mounts]]
+source = "node_modules/@uswds/uswds/dist/js"
+target = "static/uswds/js"
