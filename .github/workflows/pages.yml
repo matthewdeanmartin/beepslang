@@ -13,9 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: 0.172.3
-  # From hugo_0.172.3_checksums.txt on the Hugo release page.
-  HUGO_SHA256: b05a8b1bb32e36b4e87e83b9f3ea26ccb1376c52385b9e9b919ddcf4832ad57f
+  HUGO_VERSION: 0.172.4
+  # From hugo_0.172.4_checksums.txt on the Hugo release page.
+  HUGO_SHA256: e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14
 
 jobs:
   build:

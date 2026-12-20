@@ -62,18 +62,38 @@ def beep(p: Phoneme, v: dict) -> np.ndarray:
 
 
 def speak(sentences: list[list[Word]], voice_name: str = "default") -> np.ndarray:
+    return speak_timed(sentences, voice_name)[0]
+
+
+def speak_timed(
+    sentences: list[list[Word]], voice_name: str = "default"
+) -> tuple[np.ndarray, list[list[tuple[float, float] | None]]]:
+    """The audio, and when each word starts and ends in it, in seconds. Commas get None."""
     v = voice(voice_name)
-    out = []
+    out: list[np.ndarray] = []
+    timings: list[list[tuple[float, float] | None]] = []
+    length = 0
+
+    def add(chunk):
+        nonlocal length
+        out.append(chunk)
+        length += len(chunk)
+
     for sentence in sentences:
+        timings.append([])
         for word in sentence:
             if word.cls == "COMMA":
-                out.append(silence(v["comma_gap"] - v["word_gap"], v))
+                add(silence(v["comma_gap"] - v["word_gap"], v))
+                timings[-1].append(None)
                 continue
+            start = length
             for p in phonology().split(word.form):
-                out += [beep(p, v), silence(v["phoneme_gap"], v)]
-            out.append(silence(v["word_gap"], v))
-        out.append(silence(v["sentence_gap"], v))
-    return np.concatenate(out) if out else np.zeros(0)
+                add(beep(p, v))
+                add(silence(v["phoneme_gap"], v))
+            timings[-1].append((start / v["sample_rate"], length / v["sample_rate"]))
+            add(silence(v["word_gap"], v))
+        add(silence(v["sentence_gap"], v))
+    return (np.concatenate(out) if out else np.zeros(0)), timings
 
 
 def to_wav(samples: np.ndarray, voice_name: str = "default") -> bytes:

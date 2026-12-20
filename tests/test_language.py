@@ -1,4 +1,5 @@
 import re
+from itertools import pairwise
 
 import numpy as np
 import pytest
@@ -223,6 +224,30 @@ def test_export_writes_data_and_audio_for_the_site(tmp_path):
     assert all((tmp_path / "static" / w["audio"]).exists() for w in words)
     first = json.loads((tmp_path / "data" / "examples.json").read_text(encoding="utf-8"))[0]
     assert len(first["rows"][0]) == len(first["tiers"])
+    # Every word of every example has a clip and a slot in the sentence audio, in order.
+    for example in json.loads((tmp_path / "data" / "examples.json").read_text(encoding="utf-8")):
+        for sentence, rows in zip(example["words"], example["rows"]):
+            assert len(sentence) == len(rows[0])
+            spans = [(w["start"], w["end"]) for w in sentence if w["audio"]]
+            assert all(0 <= a < b for a, b in spans)
+            assert all(b1 <= a2 for (_, b1), (a2, _) in pairwise(spans))
+
+
+def test_word_timings_match_the_audio():
+    from beepslang.synth import speak_timed
+
+    sentences = read("robot AGT, file UND delete DONE.", keys=True)
+    samples, timings = speak_timed(sentences)
+    rate = load_toml("voices.toml")["default"]["sample_rate"]
+    for word, span in zip(sentences[0], timings[0]):
+        if word.cls == "COMMA":
+            assert span is None
+            continue
+        start, end = (round(t * rate) for t in span)
+        assert np.abs(samples[start : start + 50]).max() > 0  # sound starts right at the word
+        if start:
+            assert np.abs(samples[start - 50 : start]).max() == 0  # after silence
+        assert end <= len(samples)
 
 
 def test_empty_sentence():

@@ -1,15 +1,32 @@
-{{- /* One example: play button, aligned gloss columns, digits and the free translation. */ -}}
+{{- /* One example: play buttons, aligned gloss columns, digits and the free translation.
+  Each column carries its word's own clip and its place in the sentence audio, so main.js can highlight
+  the word that is sounding, and can play the words one at a time. */ -}}
 {{ $example := . }}
-<figure class="gloss-example">
+<figure class="gloss-example" data-sentence>
   <div class="gloss-example__head">
-    {{ partial "play.html" (dict "audio" .audio "label" .letters) }}
+    {{ partial "play.html" (dict "audio" .audio "label" (printf "%s (whole sentence)" .letters)) }}
     <span class="gloss-example__letters">{{ .letters }}</span>
   </div>
-  {{ range .rows }}
-  {{ $rows := . }}
+  <div class="gloss-example__controls" hidden data-needs-js>
+    <button type="button" class="usa-button usa-button--outline usa-button--small" data-steps>
+      Word by word
+    </button>
+    <label class="gloss-example__gap">
+      <span>Pause</span>
+      <select class="usa-select usa-select--small" data-gap aria-label="Pause between words">
+        <option value="0.3">short</option>
+        <option value="0.7" selected>medium</option>
+        <option value="1.5">long</option>
+      </select>
+    </label>
+  </div>
+  {{ range $s, $rows := .rows }}
+  {{ $words := index $example.words $s }}
   <div class="gloss" role="table" aria-label="Word-by-word gloss">
     {{ range $i, $_ := index $rows 0 }}
-    <span class="gloss__word" role="row">
+    {{ $w := index $words $i }}
+    <span class="gloss__word" role="row"
+      {{ with $w.audio }}data-audio="{{ . | relURL }}" data-start="{{ $w.start }}" data-end="{{ $w.end }}"{{ end }}>
       {{ range $t, $row := $rows }}
       <span class="gloss__{{ index $example.tiers $t }}" role="cell">{{ index $row $i }}</span>
       {{ end }}
