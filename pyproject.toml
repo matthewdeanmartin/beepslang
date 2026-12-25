@@ -10,6 +10,11 @@ authors = [{ name = "Matthew Dean Martin", email = "matthewdeanmartin@gmail.com"
 requires-python = ">=3.14"
 dependencies = ["lark>=1.3.1", "numpy>=2.4"]
 
+[project.urls]
+Homepage = "https://matthewdeanmartin.github.io/beepslang/"
+Repository = "https://github.com/matthewdeanmartin/beepslang"
+Documentation = "https://github.com/matthewdeanmartin/beepslang#readme"
+
 [project.scripts]
 beepslang = "beepslang.cli:main"
 

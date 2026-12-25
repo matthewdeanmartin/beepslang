@@ -1,5 +1,7 @@
 # beepslang
 
+[Product page](https://matthewdeanmartin.github.io/beepslang/)
+
 A language that could be used by robots, androids, or other sentient machines without proper voice synthesis.
 
 It is an engineered language for 2026: robots, the internet, numbers, logic, language models, and some of the
