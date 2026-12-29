@@ -31,8 +31,11 @@ jobs:
           enable-cache: false
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24'
+          node-version: '26'
           package-manager-cache: false
+      - name: Install the latest npm
+        shell: bash
+        run: bash "$GITHUB_WORKSPACE/.github/npm.sh"
       - name: Install Hugo and check its checksum
         run: |
           archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
